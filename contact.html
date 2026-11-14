@@ -21,7 +21,7 @@
 			<li class="nav-item"><a class="nav-link" href="pricing.html">Preços</a></li>
 			<li class="nav-item"><a class="nav-link" href="portifolio.html">Portfólio</a></li>
 			<li class="nav-item"><a class="nav-link" href="contact.html">Contato</a></li>
-			<li class="nav-item"><a class="nav-link" href="resume.html">Currículo</a></li>
+			<li class="nav-item"><a class="nav-link" href="Curriculo_Fernando_Ferreira_Revisado.pdf" download>Currículo</a></li>
 		</ul>
 	</nav>
 </header>
@@ -58,15 +58,13 @@
 		<form class="message-builder" action="https://formsubmit.co/fernandoferreira5612@gmail.com" method="POST">
 			<input type="hidden" name="_subject" value="Mensagem pelo site FR Produções">
 			<label for="contact-name">Seu nome</label>
-			<input id="contact-name" type="text" name="name" autocomplete="name" required>
+			<input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Como podemos chamar você?" required>
 			<label for="contact-email">Seu e-mail</label>
-			<input id="contact-email" type="email" name="email" autocomplete="email" required>
-			<label for="contact-message">Sua mensagem</label>
-			<textarea id="contact-message" name="message" rows="8" placeholder="Olá! Quero conversar sobre um projeto..." required></textarea>
+			<input id="contact-email" type="email" name="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+			<label for="contact-message">Conte sobre seu projeto</label>
+			<textarea id="contact-message" name="message" rows="6" placeholder="Escreva sua mensagem..." required></textarea>
 			<div class="message-actions">
-				<button class="action-button" type="submit">Enviar por e-mail</button>
-				<button class="action-button action-button-secondary" type="button" data-copy-message>Copiar mensagem</button>
-				<p id="copy-status" role="status" aria-live="polite"></p>
+				<button class="action-button" type="submit">Enviar mensagem</button>
 			</div>
 		</form>
 	</section>
