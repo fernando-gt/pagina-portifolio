@@ -1,3 +1,9 @@
+const btnAbrir = document.getElementById('ia-abrir');
+const btnFechar = document.getElementById('ia-fechar');
+const chatBox = document.getElementById('ia-chat-box');
+const iaForm = document.getElementById('ia-form');
+const iaInput = document.getElementById('ia-input');
+const iaMensagens = document.getElementById('ia-mensagens');
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navegacao");
 
@@ -51,3 +57,54 @@ if (copyButton && contactMessage && copyStatus) {
 		}
 	});
 }
+// Abre e fecha a janela
+btnAbrir.addEventListener('click', () => chatBox.classList.toggle('d-none'));
+btnFechar.addEventListener('click', () => chatBox.classList.add('d-none'));
+
+// Contexto para a IA saber quem é você
+const historico = [
+    {
+        role: "system",
+        content: "Você é o assistente virtual do portfólio 'FR Produções', do engenheiro de software Fernando Ferreira. Responda dúvidas sobre criação de sites, interfaces modernas e serviços de forma curta, educada e em português."
+    }
+];
+
+function adicionarBalao(texto, remetente) {
+    const div = document.createElement('div');
+    div.className = remetente === 'user' 
+        ? 'alert alert-primary py-2 px-3 mb-2 ms-4 text-end' 
+        : 'alert alert-secondary py-2 px-3 mb-2 me-4';
+    div.textContent = texto;
+    iaMensagens.appendChild(div);
+    iaMensagens.scrollTop = iaMensagens.scrollHeight;
+}
+
+iaForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pergunta = iaInput.value.trim();
+    if (!pergunta) return;
+
+    adicionarBalao(pergunta, 'user');
+    historico.push({ role: "user", content: pergunta });
+    iaInput.value = '';
+
+    try {
+        const resposta = await fetch('http://localhost:11434/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: 'llama3.2',
+                messages: historico,
+                stream: false
+            })
+        });
+
+        const dados = await resposta.json();
+        const textoIA = dados.message.content;
+
+        adicionarBalao(textoIA, 'assistant');
+        historico.push({ role: "assistant", content: textoIA });
+    } catch (erro) {
+        adicionarBalao('Erro: Verifique se o Ollama está rodando no seu PC.', 'assistant');
+    }
+});
