@@ -38,10 +38,10 @@
     <img src="img/portfolio_programador_estilo_referencia.png" alt="imagem de um programador" class="img-fluid">
 
 </section>
-    <!-- Botão Flutuante e Janela de Chat IA -->
+    
+    <!-- Janela e Botão Flutuante do Chat IA -->
 <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
-    <!-- Janela do Chat (começa oculta com d-none) -->
-    <div id="ia-chat-box" class="card shadow-lg mb-2 d-none" style="width: 340px;">
+    <div id="ia-chat-box" class="card shadow-lg mb-2 d-none" style="width: 340px; max-width: 90vw;">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <span class="fw-bold">Assistente FR Produções</span>
             <button type="button" class="btn-close btn-close-white" id="ia-fechar" aria-label="Fechar"></button>
@@ -59,12 +59,10 @@
         </div>
     </div>
 
-    <!-- Botão que abre o chat -->
     <button id="ia-abrir" class="btn btn-primary rounded-pill shadow px-4 py-2 float-end">
         💬 Falar com IA
     </button>
 </div>
-
     <script src="script.js"></script>
 </body>
 </html>
