@@ -38,7 +38,32 @@
     <img src="img/portfolio_programador_estilo_referencia.png" alt="imagem de um programador" class="img-fluid">
 
 </section>
+<!-- Botão Flutuante e Janela de Chat IA -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
+    <!-- Janela do Chat (começa oculta com d-none) -->
+    <div id="ia-chat-box" class="card shadow-lg mb-2 d-none" style="width: 340px;">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Assistente FR Produções</span>
+            <button type="button" class="btn-close btn-close-white" id="ia-fechar" aria-label="Fechar"></button>
+        </div>
+        <div id="ia-mensagens" class="card-body overflow-auto" style="height: 300px; font-size: 0.9rem;">
+            <div class="alert alert-secondary py-2 px-3 mb-2">
+                Olá! Sou a FEFE.IA do portfólio do Fernando. Como posso ajudar?
+            </div>
+        </div>
+        <div class="card-footer p-2">
+            <form id="ia-form" class="input-group">
+                <input type="text" id="ia-input" class="form-control form-control-sm" placeholder="Pergunte sobre meus projetos..." required>
+                <button class="btn btn-primary btn-sm" type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
 
+    <!-- Botão que abre o chat -->
+    <button id="ia-abrir" class="btn btn-primary rounded-pill shadow px-4 py-2 float-end">
+        💬 Falar com IA
+    </button>
+</div>
 
 
     <script src="script.js"></script>
