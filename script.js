@@ -1,4 +1,4 @@
-const WORKER_URL = 'https://polished-snow-3c0dapi-portfolio.fernandoferreira5612.workers.dev';
+const WORKER_URL = 'https://polished-snow-3c0dapi-portfolio.fernandoferreira5612.workers.dev/';
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navegacao");
