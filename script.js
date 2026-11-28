@@ -1,4 +1,4 @@
-const WORKER_URL = "https://polished-snow-3c0dapi-portfolio.fernandoferreira5612.workers.dev/";
+
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navegacao");
@@ -57,6 +57,7 @@ if (copyButton && contactMessage && copyStatus) {
 
 // --- ASSISTENTE IA FR PRODUÇÕES ---
 
+const WORKER_URL = "https://polished-snow-3c0dapi-portfolio.fernandoferreira5612.workers.dev/";
 
 const btnAbrir = document.getElementById("ia-abrir");
 const btnFechar = document.getElementById("ia-fechar");
