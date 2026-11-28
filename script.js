@@ -54,72 +54,184 @@ if (copyButton && contactMessage && copyStatus) {
 	});
 }
 
-// --- ASSISTENTE IA (PORTFÓLIO) ---
-const btnAbrir = document.getElementById('ia-abrir');
-const btnFechar = document.getElementById('ia-fechar');
-const chatBox = document.getElementById('ia-chat-box');
-const iaForm = document.getElementById('ia-form');
-const iaInput = document.getElementById('ia-input');
-const iaMensagens = document.getElementById('ia-mensagens');
 
-if (btnAbrir && btnFechar && chatBox && iaForm) {
-	btnAbrir.addEventListener('click', () => chatBox.classList.toggle('d-none'));
-	btnFechar.addEventListener('click', () => chatBox.classList.add('d-none'));
+// --- ASSISTENTE IA FR PRODUÇÕES ---
 
-	const historico = [
-		{
-			role: "system",
-			content: "Você é o assistente virtual do portfólio 'FR Produções', do engenheiro de software Fernando Ferreira. Responda dúvidas sobre criação de sites, interfaces modernas e serviços de forma curta, educada e em português."
-		}
-	];
+const WORKER_URL =
+  "https://polished-snow-3c0dapi-portfolio.fernandoferreira5612.workers.dev/";
 
-	function adicionarBalao(texto, remetente, id = null) {
-		const div = document.createElement('div');
-		if (id) div.id = id;
-		div.className = remetente === 'user'
-			? 'alert alert-primary py-2 px-3 mb-2 ms-4 text-end'
-			: 'alert alert-secondary py-2 px-3 mb-2 me-4';
-		div.textContent = texto;
-		iaMensagens.appendChild(div);
-		iaMensagens.scrollTop = iaMensagens.scrollHeight;
-	}
+const btnAbrir = document.getElementById("ia-abrir");
+const btnFechar = document.getElementById("ia-fechar");
+const chatBox = document.getElementById("ia-chat-box");
+const iaForm = document.getElementById("ia-form");
+const iaInput = document.getElementById("ia-input");
+const iaMensagens = document.getElementById("ia-mensagens");
 
-	iaForm.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		const pergunta = iaInput.value.trim();
-		if (!pergunta) return;
+if (
+  btnAbrir &&
+  btnFechar &&
+  chatBox &&
+  iaForm &&
+  iaInput &&
+  iaMensagens
+) {
 
-		adicionarBalao(pergunta, 'user');
-		historico.push({ role: "user", content: pergunta });
-		iaInput.value = '';
-		iaInput.disabled = true;
+  // Abrir e fechar chatbot
+  btnAbrir.addEventListener("click", () => {
+    chatBox.classList.toggle("d-none");
+  });
 
-		const loadingId = 'ia-loading-' + Date.now();
-		adicionarBalao('Digitando...', 'assistant', loadingId);
+  btnFechar.addEventListener("click", () => {
+    chatBox.classList.add("d-none");
+  });
 
-		try {
-			const resposta = await fetch(WORKER_URL, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ messages: historico })
-			});
+  // Histórico da conversa
+  const historico = [
+    {
+      role: "system",
+      content: `
+Você é o assistente virtual oficial da FR Produções,
+portfólio de Fernando Ferreira.
 
-			const dados = await resposta.json();
-			document.getElementById(loadingId)?.remove();
+Seu objetivo é apresentar:
+- Desenvolvimento de sites.
+- Sistemas e aplicações web.
+- Desenvolvimento Full Stack.
+- Automação de processos.
+- Projetos de software.
+- Tecnologias e soluções digitais.
 
-			if (dados.choices && dados.choices[0]) {
-				const textoIA = dados.choices[0].message.content;
-				adicionarBalao(textoIA, 'assistant');
-				historico.push({ role: "assistant", content: textoIA });
-			} else {
-				adicionarBalao('Erro na resposta da API. Verifique a chave no Cloudflare.', 'assistant');
-			}
-		} catch (erro) {
-			document.getElementById(loadingId)?.remove();
-			adicionarBalao('Erro ao conectar com o servidor da IA.', 'assistant');
-		} finally {
-			iaInput.disabled = false;
-			iaInput.focus();
-		}
-	});
+Responda sempre em português brasileiro.
+Seja educado, objetivo e profissional.
+Não invente informações sobre projetos ou serviços.
+Quando não souber uma informação, informe isso claramente.
+      `
+    }
+  ];
+
+  // Criar mensagens
+  function adicionarBalao(texto, remetente, id = null) {
+
+    const div = document.createElement("div");
+
+    if (id) div.id = id;
+
+    div.className =
+      remetente === "user"
+        ? "alert alert-primary py-2 px-3 mb-2 ms-4 text-end"
+        : "alert alert-secondary py-2 px-3 mb-2 me-4";
+
+    div.textContent = texto;
+
+    iaMensagens.appendChild(div);
+
+    iaMensagens.scrollTop = iaMensagens.scrollHeight;
+
+  }
+
+  // Enviar mensagem
+  iaForm.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const pergunta = iaInput.value.trim();
+
+    if (!pergunta) return;
+
+    adicionarBalao(pergunta, "user");
+
+    historico.push({
+      role: "user",
+      content: pergunta
+    });
+
+    iaInput.value = "";
+    iaInput.disabled = true;
+
+    const botaoEnviar = iaForm.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (botaoEnviar) botaoEnviar.disabled = true;
+
+    const loadingId = "ia-loading-" + Date.now();
+
+    adicionarBalao(
+      "Aguarde, estou pensando...",
+      "assistant",
+      loadingId
+    );
+
+    try {
+
+      const resposta = await fetch(WORKER_URL, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          messages: historico
+        })
+      });
+
+      const dados = await resposta.json();
+
+      document.getElementById(loadingId)?.remove();
+
+      // Verificar erro HTTP
+      if (!resposta.ok) {
+
+        throw new Error(
+          dados.error ||
+          `Erro HTTP ${resposta.status}`
+        );
+
+      }
+
+      // Verificar resposta da IA
+      const textoIA =
+        dados.choices?.[0]?.message?.content;
+
+      if (!textoIA) {
+
+        throw new Error(
+          "A API não retornou uma resposta válida."
+        );
+
+      }
+
+      adicionarBalao(textoIA, "assistant");
+
+      historico.push({
+        role: "assistant",
+        content: textoIA
+      });
+
+    } catch (erro) {
+
+      document.getElementById(loadingId)?.remove();
+
+      console.error("Erro no assistente IA:", erro);
+
+      adicionarBalao(
+        "Não consegui responder agora: " + erro.message,
+        "assistant"
+      );
+
+    } finally {
+
+      iaInput.disabled = false;
+
+      if (botaoEnviar) {
+        botaoEnviar.disabled = false;
+      }
+
+      iaInput.focus();
+
+    }
+
+  });
+
 }
